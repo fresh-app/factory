@@ -111,7 +111,7 @@ jobs:
       - name: Obtain a GitHub App Installation Access Token
         id: githubAppAuth
         run: |
-          TOKEN="$(npx obtain-github-app-installation-access-token ci ${{ secrets.GH_APP_CREDENTIALS_TOKEN }})"
+          TOKEN="$(npx --yes obtain-github-app-installation-access-token@1.1.0 ci ${{ secrets.GH_APP_CREDENTIALS_TOKEN }})"
           echo "::add-mask::$TOKEN"
           echo "token=$TOKEN" >> "$GITHUB_OUTPUT"
         continue-on-error: true
@@ -125,7 +125,7 @@ jobs:
       - name: Clean up generated project
         run: |
           cd workspace/fresh-app
-          git init
+          git init --initial-branch=main
           git config user.email "factory@fresh-app.github.io"
           git config user.name "Fresh App Factory"
           git add .

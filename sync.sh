@@ -6,7 +6,7 @@ export GIT_AUTHOR_EMAIL=dtinth-bot@users.noreply.github.com
 
 cd workspace/fresh-app
 rm -rf .git
-git init
+git init --initial-branch=main
 git remote add origin "https://x-access-token:$GH_PUSH_TOKEN@github.com/fresh-app/$(cat ../tmp/project).git"
 git fetch origin
 git reset --soft origin/main || echo "No existing branch"
