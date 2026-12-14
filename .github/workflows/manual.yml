@@ -18,16 +18,16 @@ jobs:
     env:
       BUILD_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: docker/setup-buildx-action@v3
-      - uses: docker/build-push-action@v6
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/build-push-action@v7
         with:
           context: runner
           load: true
           tags: factory-runner
           cache-from: type=gha
           cache-to: type=gha,mode=max
-      - uses: docker/build-push-action@v6
+      - uses: docker/build-push-action@v7
         with:
           context: screenshotter
           load: true
@@ -41,11 +41,11 @@ jobs:
           echo "::add-mask::$TOKEN"
           echo "token=$TOKEN" >> "$GITHUB_OUTPUT"
 
-      - uses: pnpm/action-setup@v2
-      - uses: actions/setup-node@v4
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
           cache: 'pnpm'
-          node-version: '24.13.1'
+          node-version: '26.15.0'
       - run: pnpm install
       - run: bin/run ${{ github.event.inputs.generator }}
       - run: node provision ${{ github.event.inputs.generator }}
