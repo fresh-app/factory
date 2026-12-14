@@ -13,6 +13,19 @@ on:
     branches:
       - main
 jobs:
+  # GitHub turns off scheduled workflows in public repos after 60 days with
+  # no repository activity. The factory pushes to the template repos, not to
+  # this one, so re-enable this workflow on each scheduled run to reset that
+  # timer and keep the daily builds going.
+  keepalive:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/factory.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}
   build:
     timeout-minutes: 15
     runs-on: ubuntu-latest
