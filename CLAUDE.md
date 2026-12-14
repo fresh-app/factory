@@ -46,3 +46,5 @@ To upgrade Node.js version, update these files:
 2. `runner/Dockerfile`: Update the Node.js base image
 3. GitHub workflow files (`.github/workflows/*.yml`): Update `node-version`
 4. `.tool-versions`: Update the Node.js version for asdf users
+
+The runner image installs Corepack from npm, because Node.js 25 and later no longer bundle it. Native addons (such as `node-pty`) must use Node-API so that they keep building on new Node.js versions.

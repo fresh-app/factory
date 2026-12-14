@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "@octokit/rest": "^20.1.2",
     "@rushstack/ts-command-line": "^4.12.4",
     "@types/glob": "^8.0.0",
     "@types/node": "^18.7.23",
@@ -10,8 +11,7 @@
     "glob": "^7.1.7",
     "make-promises-safe": "^5.1.0",
     "node-gyp": "^9.1.0",
-    "node-pty": "0.11.0-beta29",
-    "octokit": "^2.0.7",
+    "node-pty": "^1.1.0",
     "prettier": "^2.7.1",
     "shelljs": "^0.8.5",
     "tsx": "^4.21.0",
@@ -22,7 +22,7 @@
     "factory": "tsx src/main.ts"
   },
   "engines": {
-    "node": "24.x"
+    "node": "26.x"
   },
   "packageManager": "pnpm@8.15.1+sha256.245fe901f8e7fa8782d7f17d32b6a83995e2ae03984cb5b62b8949bfdc27c7b5",
   "devDependencies": {

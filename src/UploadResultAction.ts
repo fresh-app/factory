@@ -1,6 +1,6 @@
 import { CommandLineAction } from '@rushstack/ts-command-line'
 import { existsSync, readFileSync } from 'fs'
-import { Octokit } from 'octokit'
+import { Octokit } from '@octokit/rest'
 
 export class UploadResultAction extends CommandLineAction {
   public constructor() {
