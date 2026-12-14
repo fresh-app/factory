@@ -27,7 +27,9 @@ export class UploadResultAction extends CommandLineAction {
         repo: 'results',
         path,
       }
-      const maxAttempts = 3
+      // Every generator job writes to the same results repo at about the
+      // same time, so commits often race and get a 409. Retry with jitter.
+      const maxAttempts = 8
       for (let attempt = 1; attempt <= maxAttempts; attempt++) {
         try {
           const oldSha = await octokit.rest.repos
@@ -58,7 +60,9 @@ export class UploadResultAction extends CommandLineAction {
                 e.status ?? e.message
               }), retrying (attempt ${attempt})`,
             )
-            await new Promise((r) => setTimeout(r, 1000 * attempt))
+            await new Promise((r) =>
+              setTimeout(r, 1000 * attempt + Math.random() * 3000),
+            )
             continue
           }
           throw e
