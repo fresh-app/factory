@@ -48,3 +48,7 @@ To upgrade Node.js version, update these files:
 4. `.tool-versions`: Update the Node.js version for asdf users
 
 The runner image installs Corepack from npm, because Node.js 25 and later no longer bundle it. Native addons (such as `node-pty`) must use Node-API so that they keep building on new Node.js versions.
+
+## pnpm
+
+The repository uses pnpm 11 (see `packageManager` in `package.json`). It is pinned to the same pnpm version that `pnpm/action-setup` installs first (11.28.10 at the time of writing). When the two differ, the action switches versions and pnpm prints a "pnpm v10 installation layout" warning in every job. pnpm 11 runs a dependency's install scripts only when the dependency is listed under `allowBuilds` in `pnpm-workspace.yaml`. `node-pty` (native addon) and `esbuild` (used by tsx) are listed there. Add any new dependency that needs its install script to that list.
