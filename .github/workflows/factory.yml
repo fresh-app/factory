@@ -41,8 +41,6 @@ jobs:
           - fresh-next-app-typescript
           - fresh-next-app
           - fresh-playwright-project
-          - fresh-react-app-typescript
-          - fresh-react-app
           - fresh-remix-app
           - fresh-remix-spa
           - fresh-solid-app-ts
@@ -69,6 +67,12 @@ jobs:
           - fresh-viteplus-monorepo
           - fresh-vscode-extension
           - fresh-vscode-web-extension
+
+          # Removed from the factory on 2026-12-14 because create-react-app is deprecated by its maintainers.
+          # Use fresh-vite-app-react or fresh-vite-app-react-ts instead.
+          # See: https://react.dev/blog/2025/02/14/sunsetting-create-react-app
+          # - fresh-react-app-typescript
+          # - fresh-react-app
 
           # Removed from the factory on 2024-01-31 due Remix no longer has a special Vercel config in their setup wizard.
           # - fresh-remix-app-vercel

@@ -1,13 +1,13 @@
-import { defineGenerator } from '../defineGenerator'
+import { defineGenerator } from '../../defineGenerator'
 
 export default defineGenerator({
   command: [
-    'yarn create react-app fresh-app --template typescript',
+    'yarn create react-app fresh-app',
     'cd fresh-app',
     'corepack use yarn@1.22.21',
     'yarn build',
   ].join('\n'),
-  displayedCommand: 'yarn create react-app --template typescript',
+  displayedCommand: 'yarn create react-app',
   description: 'Fresh React app',
   staticOutputDirectory: 'build',
   frameworkUrl: 'https://create-react-app.dev/',
