@@ -24,7 +24,7 @@
   "engines": {
     "node": "26.x"
   },
-  "packageManager": "pnpm@11.29.1",
+  "packageManager": "pnpm@11.28.10",
   "devDependencies": {
     "@types/wait-on": "^5.3.4"
   }
